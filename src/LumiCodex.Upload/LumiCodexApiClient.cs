@@ -496,7 +496,7 @@ internal sealed partial class LumiCodexApiClient : IDisposable
         }
 
         throw new HttpRequestException(
-            await DescribeFailureAsync(response, operation, cancellationToken));
+            await DescribeFailureAsync(response, operation, cancellationToken), null, response.StatusCode);
     }
 
     private static async Task<string> DescribeFailureAsync(
@@ -505,6 +505,22 @@ internal sealed partial class LumiCodexApiClient : IDisposable
         CancellationToken cancellationToken)
     {
         var body = await response.Content.ReadAsStringAsync(cancellationToken);
+        if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
+        {
+            try
+            {
+                using var problem = JsonDocument.Parse(body);
+                var root = problem.RootElement;
+                if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("code", out var code) &&
+                    code.ValueKind == JsonValueKind.String && code.GetString() is { } value && value.StartsWith("gallery_", StringComparison.Ordinal))
+                {
+                    var detail = root.TryGetProperty("detail", out var message) && message.ValueKind == JsonValueKind.String
+                        ? message.GetString() : "Gallery content is protected. Review this gallery in LumiCodex before trying again.";
+                    body = $"[{value}] {detail}";
+                }
+            }
+            catch (JsonException) { /* Non-JSON errors retain the ordinary bounded response. */ }
+        }
         if (body.Length > 500)
         {
             body = body[..500];
