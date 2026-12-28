@@ -11,6 +11,14 @@
     "lumicodex-documents": {
       "type": "http",
       "url": "https://api.lumicodex.com/mcp/documents"
+    },
+    "lumicodex-websites": {
+      "type": "http",
+      "url": "https://api.lumicodex.com/mcp/websites"
+    },
+    "lumicodex-commerce": {
+      "type": "http",
+      "url": "https://api.lumicodex.com/mcp/commerce"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "name": "lumicodex-mcp-plugin",
   "displayName": "LumiCodex MCP",
-  "version": "0.1.0",
-  "description": "LumiCodex MCP tools for albums, collections, and documents plus image uploader integration for Claude Code.",
+  "version": "0.2.0",
+  "description": "Manage LumiCodex galleries, feeds, websites, one-time sales, documents and signatures. Includes the local photo and document uploader.",
   "author": {
     "name": "LumiCodex"
   },
@@ -11,7 +11,13 @@
     "lumicodex",
     "mcp",
     "photos",
-    "upload"
+    "upload",
+    "galleries",
+    "feeds",
+    "websites",
+    "commerce",
+    "documents",
+    "signatures"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.claude.json"

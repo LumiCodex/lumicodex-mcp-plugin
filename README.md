@@ -1,23 +1,23 @@
 # LumiCodex MCP Plugin
 
-This plugin connects OpenAI Codex and Anthropic Claude Code to the LumiCodex
-production MCP endpoints. Tools are split by domain so you can mount the
-endpoints you need, from one endpoint to all three:
+Connect Codex or Claude Code to the LumiCodex tools you need. Each server
+has its own browser login and OAuth resource under `https://api.lumicodex.com`.
 
-```text
-https://api.lumicodex.com/mcp/photos       # album, collection, and image management
-https://api.lumicodex.com/mcp/signatures   # e-signature envelopes
-https://api.lumicodex.com/mcp/documents    # document processing
-```
+| Server | Path | Use it for |
+| --- | --- | --- |
+| `lumicodex-photos` | `/mcp/photos` | Albums, collections, client galleries, feeds and photo details |
+| `lumicodex-websites` | `/mcp/websites` | Portfolio drafts, previews, publishing, domains, access and enquiries |
+| `lumicodex-commerce` | `/mcp/commerce` | One-time gallery sales, prices, rights and order history |
+| `lumicodex-documents` | `/mcp/documents` | Document processing and saved photo PDFs |
+| `lumicodex-signatures` | `/mcp/signatures` | Envelopes, library contracts, signature requests and delivery receipts |
 
-The bundled MCP configuration registers all three as independent servers
-(`lumicodex-photos`, `lumicodex-signatures`, `lumicodex-documents`). Remove any
-you do not need so agents only see the relevant tools.
+Both clients register all five servers. Enable just the ones you need.
+Use `Echo` to test a connection and `accounts_list` to choose the account.
+Prepaid ConsentFlow stays separate at `/mcp/consentflow/{accountId}` and
+requires its own workspace key.
 
-It also packages installer and release scripts for `lumicodex-upload`, the
-local uploader used by agents to move files between your machine and LumiCodex:
-images into an album, and documents into ephemeral storage for the signatures
-and documents tools (plus downloading processed results back to disk).
+Use `lumicodex-upload` to move photos into albums, upload temporary documents
+and save finished files locally.
 
 The standalone uploader source is included under `src/LumiCodex.Upload` so this
 plugin repository can build release assets after it is published.
@@ -110,25 +110,60 @@ The uploader supports `.jpg`, `.jpeg`, `.jfif`, `.png`, `.webp`, `.jxl`,
 
 ## Collection Workflow
 
-The photos MCP server also exposes `groups_*` tools for photographer-facing
-collections. Agents can list/create collections, update their metadata and
-access, add or remove albums, publish collection JSON, delete while keeping or
-deleting member albums, and create/list/revoke metered collection share links.
+Use `groups_create` with purpose `collection`, `customer-delivery` for a client
+gallery, or `feed`. Link a website with `websiteId` and unlink it with
+`groups_update` and `removeWebsite: true`. Read `groups_get_gallery_access`
+before replacing invitations or changing a password. Check the client
+download settings separately from the rights on a share link.
 
-Use `groups_get` to read `orderingRevision`, then `groups_set_ordering` to sort
-albums by created date (`sortCriteria: 0`), album name (`1`), or manual order
-(`5`). Automatic modes accept `sortDescending`; manual mode accepts the complete
-`containerIds` sequence. Pass `expectedRevision` from the read (0 when absent).
-Saving preserves the draft manual sequence across automatic sorts and does not
-publish. Refresh after a conflict or lost response; publish separately to update
-embedded galleries.
+Read `orderingRevision` with `groups_get` and pass it as `expectedRevision`
+to `groups_set_ordering`. Use `DateUpload` for creation date, `FileName` for
+album name or `Manual` with the full `containerIds` sequence. After a
+conflict, read the current order again. Publish the draft with `groups_publish`
+and take the snapshot offline with `groups_unpublish`.
 
-Adding an album or changing collection access physically moves media and
-changes private CDN paths. The tool descriptions call out that consequence;
-republish affected albums and the collection before distributing embeds or
-links.
+## Hosted feeds
+
+Feeds keep each album's access by default when adding albums or making the
+feed public. To specify this explicitly, add albums with
+`adoptCollectionAccess: false` and set `albums` to `CollectionOnly` in
+`groups_set_access`. Check the public preview, then publish the albums and collection. Read `feeds_get`
+and pass its revision to `feeds_save`. Check the post URL and follower count
+before asking for permission to send a separate `feeds_announce` email.
+
+## Portfolio websites
+
+Start with `websites_list` and `websites_capabilities`. Read the identity and
+brief before editing. Use a fresh request ID for each job and reuse it for
+identical retries. Poll `websites_get_job` to completion. Review the draft
+with `websites_preview` before confirming publication. Rollback switches
+the live deployment. Restore also replaces the draft.
+
+## One-time gallery sales
+
+Check `commerce_status` and let the seller complete setup and accept the
+terms in the admin. Read `commerce_get_sale`, then confirm the gallery,
+price in cents, currency and download rights before calling
+`commerce_save_sale` with the current revision. Saving makes the gallery
+private and can close a public feed. Buyers complete checkout themselves.
+Use `commerce_list_sales` to find orders. Refunds require platform support.
 
 ## Document Workflow
+
+Browse `documents_catalog` and pass a template ID for field requirements.
+Create a saved PDF with `documents_make_photo`. Check `documents_get_photo`
+before requesting a private link with `documents_download_photo`.
+
+For contracts, use `contracts_catalog`, check the studio profile and show the
+sender a `contracts_preview`. Obtain each required declaration from the sender.
+Use a personal login for `contracts_create` or `contracts_send_pdf`. Reuse the
+same request ID on identical retries. Only the intended signer may open a
+countersigning link. Preview gallery deliveries before sending them.
+
+For ordinary envelopes, provide a document, an identifiable sender and a
+name and email for each recipient. Sequential delivery invites the first
+recipient. Parallel delivery invites everyone. Check the envelope status
+before retrying a timed-out send.
 
 For the signatures and documents tools, the `lumicodex-document-transfer` skill
 moves document bytes with the uploader instead of base64 through the agent:

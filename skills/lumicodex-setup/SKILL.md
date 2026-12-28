@@ -15,7 +15,7 @@ Use this workflow when the user asks to install, configure, repair, or verify th
 
 ## Workflow
 
-1. Mount only the MCP scopes the user needs: `lumicodex-photos`, `lumicodex-signatures`, and/or `lumicodex-documents`.
+1. Choose the scopes needed for the task from `lumicodex-photos`, `lumicodex-signatures`, `lumicodex-documents`, `lumicodex-websites` and `lumicodex-commerce`.
 
 2. For Codex, inspect auth status and start browser authorization for each needed scope:
 
@@ -59,6 +59,6 @@ Use this workflow when the user asks to install, configure, repair, or verify th
 - Never echo or log the API key.
 - Do not require `LUMICODEX_API_KEY` for MCP. OAuth with PKCE is the default interactive flow.
 - API-key MCP headers remain an automation fallback and belong in private user configuration, never the checked-in plugin files.
-- Prefer `https://api.lumicodex.com/` for uploader configuration. MCP is served per domain at `https://api.lumicodex.com/mcp/photos`, `/mcp/signatures`, and `/mcp/documents`; mount only the scopes the user needs.
+- Prefer `https://api.lumicodex.com/` for uploader configuration. MCP is served per domain at `https://api.lumicodex.com/mcp/photos`, `/mcp/signatures`, `/mcp/documents`, `/mcp/websites` and `/mcp/commerce`. Prepaid ConsentFlow uses its own workspace key outside this setup.
 - If a native uploader release is unavailable for the user's platform, use the universal .NET 10 asset and tell the user that .NET 10 must be installed.
 - If Linux credential storage fails, tell the user to install libsecret's `secret-tool` or keep `LUMICODEX_API_KEY` in their shell environment.

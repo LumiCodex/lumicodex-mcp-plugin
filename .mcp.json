@@ -20,6 +20,20 @@
       "oauth_resource": "https://api.lumicodex.com/mcp/documents",
       "required": false,
       "tool_timeout_sec": 660
+    },
+    "lumicodex-websites": {
+      "type": "http",
+      "url": "https://api.lumicodex.com/mcp/websites",
+      "oauth_resource": "https://api.lumicodex.com/mcp/websites",
+      "required": false,
+      "tool_timeout_sec": 660
+    },
+    "lumicodex-commerce": {
+      "type": "http",
+      "url": "https://api.lumicodex.com/mcp/commerce",
+      "oauth_resource": "https://api.lumicodex.com/mcp/commerce",
+      "required": false,
+      "tool_timeout_sec": 660
     }
   }
 }

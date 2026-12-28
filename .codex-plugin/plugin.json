@@ -1,7 +1,7 @@
 {
   "name": "lumicodex-mcp-plugin",
-  "version": "0.1.0",
-  "description": "LumiCodex MCP tools for albums, collections, and documents plus image uploader integration for Codex.",
+  "version": "0.2.0",
+  "description": "Manage LumiCodex galleries, feeds, websites, one-time sales, documents and signatures. Includes the local photo and document uploader.",
   "author": {
     "name": "LumiCodex"
   },
@@ -10,14 +10,20 @@
     "lumicodex",
     "mcp",
     "photos",
-    "upload"
+    "upload",
+    "galleries",
+    "feeds",
+    "websites",
+    "commerce",
+    "documents",
+    "signatures"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "LumiCodex MCP",
-    "shortDescription": "Manage LumiCodex albums, collections, and uploads.",
-    "longDescription": "Connects Codex to the LumiCodex production MCP endpoints for albums, collections, signatures, and documents, and packages guidance plus installer scripts for the LumiCodex image uploader.",
+    "shortDescription": "Manage LumiCodex galleries, websites, sales and documents.",
+    "longDescription": "Upload photographs, prepare client galleries, publish feeds and portfolio sites, check one-time sales and send contracts for signature. Connect each LumiCodex server separately.",
     "developerName": "LumiCodex",
     "category": "Productivity",
     "capabilities": [
@@ -27,9 +33,10 @@
     ],
     "defaultPrompt": [
       "Create a LumiCodex album and upload this folder.",
-      "Create a collection from my LumiCodex albums and publish it.",
-      "List my LumiCodex albums.",
-      "Publish a LumiCodex album after upload."
+      "Make a client gallery from these albums and check its download settings.",
+      "Preview my website draft and list the latest feed posts.",
+      "Show the price and download rights for this gallery.",
+      "Make a contact sheet from this album."
     ],
     "brandColor": "#2563EB"
   }

@@ -10,7 +10,9 @@ The photos endpoint includes album/image `containers_*` tools and collection
 - `.codex-plugin/plugin.json` is the Codex plugin manifest.
 - `.claude-plugin/plugin.json` is the Claude Code plugin manifest.
 - `.mcp.json` registers the OAuth-enabled, non-required Codex MCP servers
-  (`lumicodex-photos`, `lumicodex-signatures`, `lumicodex-documents`).
+  (`lumicodex-photos`, `lumicodex-signatures`, `lumicodex-documents`,
+  `lumicodex-websites`, `lumicodex-commerce`). Keep the prepaid ConsentFlow
+  workspace endpoint separate from the plugin's OAuth servers.
 - `.mcp.claude.json` registers the same OAuth-enabled servers using Claude
   Code's MCP configuration shape.
 - `skills/lumicodex-album-upload/SKILL.md` describes the album upload workflow.

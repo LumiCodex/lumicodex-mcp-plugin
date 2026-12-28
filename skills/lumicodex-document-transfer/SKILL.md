@@ -35,6 +35,10 @@ for very small files.
    - Documents tools accept the id directly as `Source.documentId`
      (e.g. `documents_ocr`, `documents_archive_pdf`, `documents_mail_merge`,
      `documents_generate`, `documents_signature_locations`, `documents_metadata`).
+   - Pass `documentId` directly to `documents_infer_template`, `documents_to_html`,
+     `documents_seal` and `contracts_send_pdf`. Confirm the file and purpose first.
+     Ask before sending any content to an AI provider. Only the sender can
+     supply declarations. Leave signing and countersigning to the signers.
    - For `envelopes_add_document`, the tool wants a URL: call
      `documents_get_download_url` with the id to get a presigned URL, then pass
      it as `DocumentCreationData.URL`.
