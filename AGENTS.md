@@ -2,8 +2,9 @@
 
 This project packages the LumiCodex production MCP endpoints and the
 `lumicodex-upload` image uploader for OpenAI Codex and Anthropic Claude Code.
-The photos endpoint includes album/image `containers_*` tools and collection
-`groups_*` tools; user-facing descriptions call backend groups collections.
+The Photos endpoint covers albums, items, collections and feeds. Check
+`McpScopes.cs` and `McpEndpoints.cs` in the backend for discovery and
+registration. User-facing descriptions call backend groups collections.
 
 ## Key Files
 
@@ -24,6 +25,12 @@ The photos endpoint includes album/image `containers_*` tools and collection
 - `.github/workflows/release-uploader.yml` builds release artifacts after this
   folder is published as its own GitHub repository.
 - `src/LumiCodex.Upload` is the vendored standalone uploader source.
+
+## Domain skills
+
+Read `lc-creator-feeds` for Photos feed tools, `lc-gallery-purchases` for
+Commerce and `lc-portfolio-hosting` for Websites. Use `lc-photo-documents`
+for unsigned documents and `lc-esignature` for contracts and envelopes.
 
 ## Collection Tools
 

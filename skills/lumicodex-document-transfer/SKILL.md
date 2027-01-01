@@ -1,6 +1,6 @@
 ---
 name: lumicodex-document-transfer
-description: Move documents between the local machine and LumiCodex for the signatures and documents MCP tools using lumicodex-upload. Use when a user wants to send a local PDF/DOCX into an e-signature envelope or a document-processing tool, or to download a processed result (generated/merged/archived document, signed envelope document, or proof) back to disk.
+description: Move documents between the local machine and LumiCodex for the signatures and documents MCP tools using lumicodex-upload. Use when a user wants to send a local PDF/DOCX into an e-signature envelope or a document-processing tool, or to download a processed result (generated/merged/archived document, saved photo PDF, signed envelope document, or proof) back to disk.
 ---
 
 # LumiCodex Document Transfer
@@ -42,6 +42,15 @@ for very small files.
    - For `envelopes_add_document`, the tool wants a URL: call
      `documents_get_download_url` with the id to get a presigned URL, then pass
      it as `DocumentCreationData.URL`.
+
+## Saved photo PDFs
+
+For an unsigned PDF made from existing album photos, use `documents_catalog`
+with the template ID for the actual form. Submit ordered IDs from one album
+to `documents_make_photo`. Reuse the UUID only for an identical retry.
+Poll `documents_get_photo`, then use `documents_download_photo` when ready.
+Save the result as below. Keep the temporary link private. No local upload
+or invitation is required.
 
 ## Download Results (output from the tools)
 

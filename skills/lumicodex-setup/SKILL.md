@@ -17,6 +17,11 @@ Use this workflow when the user asks to install, configure, repair, or verify th
 
 1. Choose the scopes needed for the task from `lumicodex-photos`, `lumicodex-signatures`, `lumicodex-documents`, `lumicodex-websites` and `lumicodex-commerce`.
 
+   Feeds and private photo records belong to Photos. Saved unsigned photo
+   PDFs use Documents. Signed contracts and envelope operations use
+   Signatures. Use Websites for portfolio drafts and Commerce for one-time
+   gallery sales. A paid feed post can involve both Photos and Commerce.
+
 2. For Codex, inspect auth status and start browser authorization for each needed scope:
 
    ```bash
